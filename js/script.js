@@ -101,27 +101,13 @@ const submitButton = document.getElementById('submitBtn');
 const formSuccess = document.getElementById('formSuccess');
 
 if (contactForm && submitButton) {
-    contactForm.addEventListener('submit', async event => {
+    contactForm.addEventListener('submit', event => {
         event.preventDefault();
-        submitButton.disabled = true;
-        submitButton.textContent = 'Envoi...';
-
-        try {
-            const response = await fetch(contactForm.action, {
-                method: 'POST',
-                body: new FormData(contactForm),
-                headers: { Accept: 'application/json' }
-            });
-
-            if (!response.ok) throw new Error('Échec de l’envoi');
-
-            contactForm.reset();
-            if (formSuccess) formSuccess.style.display = 'flex';
-            submitButton.textContent = 'Envoyé !';
-        } catch (error) {
-            submitButton.disabled = false;
-            submitButton.textContent = 'Réessayer';
-            window.alert('Erreur lors de l’envoi. Contactez-moi directement par email.');
-        }
+        const data = new FormData(contactForm);
+        const subject = encodeURIComponent(`Message du portfolio — ${data.get('name')}`);
+        const body = encodeURIComponent(`Nom : ${data.get('name')}\nEmail : ${data.get('email')}\n\n${data.get('message')}`);
+        window.location.href = `mailto:loukakuhl.pro@gmail.com?subject=${subject}&body=${body}`;
+        if (formSuccess) formSuccess.style.display = 'flex';
+        submitButton.textContent = 'Message préparé';
     });
 }
