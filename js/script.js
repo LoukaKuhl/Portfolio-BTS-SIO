@@ -113,17 +113,21 @@ if (typeof IntersectionObserver === 'function') {
 
 // ===== FORMULAIRE DE CONTACT =====
 const contactForm = document.getElementById('contactForm');
-const submitButton = document.getElementById('submitBtn');
 const formSuccess = document.getElementById('formSuccess');
 
-if (contactForm && submitButton) {
-    contactForm.addEventListener('submit', event => {
-        event.preventDefault();
-        const data = new FormData(contactForm);
-        const subject = encodeURIComponent(`Message du portfolio — ${data.get('name')}`);
-        const body = encodeURIComponent(`Nom : ${data.get('name')}\nEmail : ${data.get('email')}\n\n${data.get('message')}`);
-        window.location.href = `mailto:loukakuhl.pro@gmail.com?subject=${subject}&body=${body}`;
-        if (formSuccess) formSuccess.style.display = 'flex';
-        submitButton.textContent = 'Message préparé';
-    });
+if (contactForm && formSuccess) {
+    const contactStatus = new URLSearchParams(window.location.search).get('contact_status');
+    const statusMessages = {
+        sent: 'Merci pour votre message. Le serveur de messagerie l’a accepté pour traitement.',
+        invalid: 'Vérifiez les champs du formulaire puis réessayez.',
+        failed: 'Le serveur n’a pas pu prendre en charge l’envoi. Vous pouvez écrire directement à loukakuhl.pro@gmail.com.'
+    };
+
+    if (Object.prototype.hasOwnProperty.call(statusMessages, contactStatus)) {
+        formSuccess.textContent = statusMessages[contactStatus];
+        formSuccess.classList.toggle('form-success', contactStatus === 'sent');
+        formSuccess.classList.toggle('form-error', contactStatus !== 'sent');
+        formSuccess.style.display = 'flex';
+        window.history.replaceState(null, document.title, `${window.location.pathname}${window.location.hash}`);
+    }
 }

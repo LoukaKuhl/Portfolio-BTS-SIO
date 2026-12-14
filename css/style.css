@@ -907,14 +907,34 @@ footer p { margin: 0 0 14px 0; color: #9ca3af; font-size: 0.9em; }
 
 .langue-desc { color: var(--text-light); font-size: 0.9em; line-height: 1.5; margin: 0; }
 
-/* ===== FORMULAIRE SUCCESS ===== */
-.form-success {
-    color: #10b981;
+/* ===== RETOUR DU FORMULAIRE ===== */
+.form-success,
+.form-error {
     font-weight: 600;
     display: flex;
-    align-items: center;
-    gap: 8px;
     margin-top: 8px;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.form-success {
+    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+}
+
+.form-error {
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+}
+
+.contact-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 /* ===== FADE-IN AU SCROLL ===== */
