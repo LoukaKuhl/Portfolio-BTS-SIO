@@ -25,7 +25,7 @@ const sections = document.querySelectorAll('main section[id]');
 const navItems = document.querySelectorAll('.nav-links a');
 const backToTop = document.querySelector('.back-to-top');
 
-window.addEventListener('scroll', () => {
+function updateScrollState() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
@@ -48,11 +48,19 @@ window.addEventListener('scroll', () => {
     if (backToTop) {
         backToTop.classList.toggle('visible', scrollTop > 500);
     }
-});
+}
+
+window.addEventListener('scroll', updateScrollState, { passive: true });
+updateScrollState();
 
 // ===== COMPTEURS ANIMÉS =====
 function animateCounter(element, target, suffix = '') {
     if (!element) return;
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+        element.textContent = `${target}${suffix}`;
+        return;
+    }
     let current = 0;
     const duration = 1800;
     const step = Math.max(1, Math.ceil(target / (duration / 16)));
@@ -67,33 +75,41 @@ function animateCounter(element, target, suffix = '') {
 }
 
 // ===== ANIMATIONS AU DÉFILEMENT =====
-const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
-        currentObserver.unobserve(entry.target);
-    });
-}, { threshold: 0.15 });
+const animatedElements = document.querySelectorAll('.fade-in-section, .langue-card, .competences-col');
+const statItems = document.querySelectorAll('.stat-item[data-target]');
 
-document.querySelectorAll('.fade-in-section, .langue-card, .competences-col').forEach(element => {
-    observer.observe(element);
-});
+if (typeof IntersectionObserver === 'function') {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            currentObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.15 });
 
-const statsObserver = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const item = entry.target;
+    animatedElements.forEach(element => observer.observe(element));
+
+    const statsObserver = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const item = entry.target;
+            const target = Number.parseInt(item.dataset.target, 10);
+            const numberElement = item.querySelector('.stat-number-big');
+            const suffix = target >= 60 ? '+' : '';
+            animateCounter(numberElement, target, suffix);
+            currentObserver.unobserve(item);
+        });
+    }, { threshold: 0.3 });
+
+    statItems.forEach(item => statsObserver.observe(item));
+} else {
+    animatedElements.forEach(element => element.classList.add('visible'));
+    statItems.forEach(item => {
         const target = Number.parseInt(item.dataset.target, 10);
         const numberElement = item.querySelector('.stat-number-big');
-        const suffix = target >= 60 ? '+' : '';
-        animateCounter(numberElement, target, suffix);
-        currentObserver.unobserve(item);
+        animateCounter(numberElement, target, target >= 60 ? '+' : '');
     });
-}, { threshold: 0.3 });
-
-document.querySelectorAll('.stat-item[data-target]').forEach(item => {
-    statsObserver.observe(item);
-});
+}
 
 // ===== FORMULAIRE DE CONTACT =====
 const contactForm = document.getElementById('contactForm');

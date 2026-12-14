@@ -112,6 +112,7 @@
 
         <!-- STATS COMPTEUR -->
         <section id="stats" class="stats-section">
+            <h2 class="visually-hidden">Chiffres clés du portfolio</h2>
             <div class="stats-grid">
                 <div class="stat-item" data-target="5">
                     <span class="stat-number-big" id="stat-projets">0</span>
@@ -505,7 +506,7 @@
                                     <li>Créer une base de test SQLiteStudio et la remplir avec des comptes fictifs.</li>
                                     <li>Accéder à la base et aux dictionnaires depuis Python.</li>
                                     <li>Tester les mots de passe avec un dictionnaire, puis avec des nombres de 0000 à 9999.</li>
-                                    <li>Combiner un dictionnaire principal avec `complement.txt` et `speciaux.txt`.</li>
+                                    <li>Combiner un dictionnaire principal avec les fichiers <code>dictionnaire.json</code>, <code>complement.json</code> et <code>speciaux.json</code>.</li>
                                     <li>Créer un menu permettant de choisir les différents tests.</li>
                                     <li>Étudier les permutations de dictionnaires et de nombres, puis réaliser une recherche exhaustive sur quatre caractères.</li>
                                 </ul>
@@ -515,7 +516,8 @@
                                 </p>
                                 <h4>Preuve du projet</h4>
                                 <p class="proof-links">
-                                    <a href="assets/preuves/mots-de-passe/verif_mots_de_passe.py" class="btn-projet btn-outline" download>Voir le script Python</a>
+                                    <a href="assets/preuves/mots-de-passe/verificateur_mots_de_passe.zip" class="btn-projet btn-outline" download>Télécharger le projet complet (ZIP)</a>
+                                    <a href="assets/preuves/mots-de-passe/verif_mots_de_passe.py" class="btn-projet btn-outline">Consulter le script Python</a>
                                 </p>
 
                             </div>
@@ -680,11 +682,11 @@
                                     <li>Exploitation de la base à l’aide de questions métier et de requêtes SQL.</li>
                                     <li>Classement des requêtes par difficulté : facile, intermédiaire et difficile.</li>
                                 </ul>
-                                <p class="proof-links" aria-label="Scripts SQL du projet Pokémon">
+                                <div class="proof-links" role="group" aria-label="Scripts SQL du projet Pokémon">
                                     <a href="https://github.com/LoukaKuhl/Pokemon-Kanto/blob/main/01_schema.sql" class="btn-projet btn-outline" target="_blank" rel="noopener">Schéma SQL</a>
                                     <a href="https://github.com/LoukaKuhl/Pokemon-Kanto/blob/main/02_donnees_demo.sql" class="btn-projet btn-outline" target="_blank" rel="noopener">Données de démonstration SQL</a>
                                     <a href="https://github.com/LoukaKuhl/Pokemon-Kanto/blob/main/03_requetes.sql" class="btn-projet btn-outline" target="_blank" rel="noopener">30 requêtes SQL</a>
-                                </p>
+                                </div>
                                 <p>
                                     Le rapport contient les scripts de création et d’insertion ainsi que les requêtes SQL testées,
                                     avec des exemples de jointures, filtres, tris, agrégations et relations entre les différentes tables.
@@ -1104,8 +1106,8 @@
                     <button type="submit" class="btn btn-primary" id="submitBtn">
                         <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Envoyer
                     </button>
-                    <p class="form-success" id="formSuccess" style="display:none;">
-                        <i class="fa-solid fa-circle-check"></i> Message envoyé avec succès !
+                    <p class="form-success" id="formSuccess" role="status" aria-live="polite" style="display:none;">
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Un courriel est préparé. Vérifiez-le dans votre logiciel de messagerie, puis envoyez-le.
                     </p>
                 </form>
             </div>

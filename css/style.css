@@ -34,6 +34,18 @@ html {
 
 img { max-width: 100%; display: block; }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 a { color: var(--primary); }
 
 /* ===== HEADER ===== */
@@ -664,7 +676,8 @@ section h2 {
     transition: border-color 0.25s;
 }
 #contact input:focus, #contact textarea:focus {
-    outline: none;
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
     border-color: var(--primary);
 }
 
@@ -1082,5 +1095,20 @@ footer p { margin: 0 0 14px 0; color: #9ca3af; font-size: 0.9em; }
     .project-proof img {
         width: min(100%, 250px);
         max-height: 360px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
