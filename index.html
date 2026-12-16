@@ -1092,11 +1092,12 @@
                     </ul>
                 </div>
 
-                <form action="contact.php" method="post" id="contactForm" accept-charset="UTF-8">
+                <form action="https://formspree.io/f/xljnlnyp" method="post" id="contactForm" accept-charset="UTF-8">
                     <div class="contact-trap" aria-hidden="true">
                         <label for="website">Ne pas remplir ce champ</label>
-                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
                     </div>
+                    <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio de Louka Kuhl">
                     <label for="name">Nom :</label>
                     <input type="text" id="name" name="name" placeholder="Votre nom" maxlength="120" autocomplete="name" required>
 
@@ -1110,6 +1111,7 @@
                         <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Envoyer
                     </button>
                     <p class="form-success form-message" id="formSuccess" role="status" aria-live="polite" style="display:none;"></p>
+                    <p class="form-privacy-note">Les messages sont traités par Formspree puis envoyés à mon adresse e-mail. Évitez d’y inclure des informations sensibles.</p>
                 </form>
             </div>
         </section>
@@ -1129,7 +1131,7 @@
                     aria-hidden="true"></i></a>
         </div>
     </footer>
-    <script src="js/script.js?v=20261214"></script>
+    <script src="js/script.js?v=20261216-formspree"></script>
 </body>
 
 </html>

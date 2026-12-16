@@ -116,18 +116,41 @@ const contactForm = document.getElementById('contactForm');
 const formSuccess = document.getElementById('formSuccess');
 
 if (contactForm && formSuccess) {
-    const contactStatus = new URLSearchParams(window.location.search).get('contact_status');
-    const statusMessages = {
-        sent: 'Merci pour votre message. Le serveur de messagerie l’a accepté pour traitement.',
-        invalid: 'Vérifiez les champs du formulaire puis réessayez.',
-        failed: 'Le serveur n’a pas pu prendre en charge l’envoi. Vous pouvez écrire directement à loukakuhl.pro@gmail.com.'
-    };
+    contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!contactForm.reportValidity()) return;
 
-    if (Object.prototype.hasOwnProperty.call(statusMessages, contactStatus)) {
-        formSuccess.textContent = statusMessages[contactStatus];
-        formSuccess.classList.toggle('form-success', contactStatus === 'sent');
-        formSuccess.classList.toggle('form-error', contactStatus !== 'sent');
-        formSuccess.style.display = 'flex';
-        window.history.replaceState(null, document.title, `${window.location.pathname}${window.location.hash}`);
-    }
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        if (!submitButton) return;
+
+        const buttonContent = submitButton.innerHTML;
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
+        submitButton.textContent = 'Envoi en cours…';
+        formSuccess.style.display = 'none';
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { Accept: 'application/json' }
+            });
+
+            if (!response.ok) throw new Error('Formspree a refusé la demande.');
+
+            formSuccess.textContent = 'Merci pour votre message. Il a bien été envoyé; je vous répondrai à l’adresse indiquée.';
+            formSuccess.classList.add('form-success');
+            formSuccess.classList.remove('form-error');
+            contactForm.reset();
+        } catch {
+            formSuccess.textContent = 'Le message n’a pas pu être envoyé. Réessayez plus tard ou écrivez-moi directement à l’adresse affichée sur cette page.';
+            formSuccess.classList.add('form-error');
+            formSuccess.classList.remove('form-success');
+        } finally {
+            formSuccess.style.display = 'flex';
+            submitButton.disabled = false;
+            submitButton.removeAttribute('aria-busy');
+            submitButton.innerHTML = buttonContent;
+        }
+    });
 }
